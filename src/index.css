@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-red: #d62736;
+  --color-brand-red-dark: #b91c1c;
+  --color-brand-dark: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Notched Floating Label System matching ViLab Checkout */
+.vs-float-field {
+  position: relative;
+}
+.vs-float-field input,
+.vs-float-field select,
+.vs-float-field textarea {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vs-float-field input:focus,
+.vs-float-field select:focus,
+.vs-float-field textarea:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+.vs-float-label {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #ffffff;
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  pointer-events: none;
+  transition: all 0.18s ease;
+}
+.vs-float-field.vs-float-textarea .vs-float-label {
+  top: 1.25rem;
+}
+.vs-float-field input:focus + .vs-float-label,
+.vs-float-field input:not(:placeholder-shown) + .vs-float-label,
+.vs-float-field textarea:focus + .vs-float-label,
+.vs-float-field textarea:not(:placeholder-shown) + .vs-float-label,
+.vs-float-field.is-select .vs-float-label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #dc2626;
+}
