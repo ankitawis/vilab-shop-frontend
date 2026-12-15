@@ -20,12 +20,88 @@ const EMPTY_CART = {
   coupon: null,
 };
 
+const MEGA_CATEGORY_DEFS = [
+  {
+    slug: 'all',
+    label: 'All Kits',
+    subtitle: 'Explore our full hardware & robotics catalog',
+    icon: 'fa-solid fa-cubes',
+    url: '/listing',
+  },
+  {
+    slug: 'robotics',
+    label: 'Robotics',
+    subtitle: 'DIY smart cars, bots & mechanical kits',
+    icon: 'fa-solid fa-robot',
+    url: '/listing?category=robotics',
+  },
+  {
+    slug: 'electronics',
+    label: 'Electronics',
+    subtitle: 'Boards, drivers, shields & circuit modules',
+    icon: 'fa-solid fa-microchip',
+    url: '/listing?category=electronics',
+  },
+  {
+    slug: 'motors',
+    label: 'Motors',
+    subtitle: 'BO motors, servos, drivers & actuators',
+    icon: 'fa-solid fa-gears',
+    url: '/listing?category=motors',
+  },
+  {
+    slug: 'sensors',
+    label: 'Sensors',
+    subtitle: 'Ultrasonic, IR, gas, moisture & sound sensors',
+    icon: 'fa-solid fa-wave-square',
+    url: '/listing?category=sensors',
+  },
+  {
+    slug: 'wheels',
+    label: 'Wheels',
+    subtitle: 'Chassis wheels, propellers & rollers',
+    icon: 'fa-solid fa-circle-dot',
+    url: '/listing?category=wheels',
+  },
+  {
+    slug: 'deals',
+    label: 'Top Deals',
+    subtitle: 'Highest discounts on STEM & DIY kits',
+    icon: 'fa-solid fa-tags',
+    url: '/listing?sort=discount',
+  },
+];
+
+function buildCategoriesMenu(res = {}) {
+  const apiCats = Array.isArray(res.categories) ? res.categories : [];
+  const bySlug = Object.fromEntries(apiCats.map((c) => [c.slug, c]));
+  const topDeals = Array.isArray(res.topDeals) ? res.topDeals : [];
+  const allCount = res.totalKits ?? bySlug.all?.count ?? 0;
+
+  return MEGA_CATEGORY_DEFS.map((def) => {
+    if (def.slug === 'deals') {
+      return {
+        ...def,
+        count: allCount,
+        previewKits: topDeals.slice(0, 6),
+      };
+    }
+    const found = bySlug[def.slug];
+    return {
+      ...def,
+      image: found?.image,
+      count: found?.count ?? 0,
+      previewKits: Array.isArray(found?.previewKits) ? found.previewKits.slice(0, 6) : [],
+    };
+  });
+}
+
 export function ShopProvider({ children }) {
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
   const [cart, setCart] = useState(EMPTY_CART);
   const [couponCode, setCouponCode] = useState(() => localStorage.getItem(COUPON_STORAGE_KEY) || '');
-  const [categoriesMenu, setCategoriesMenu] = useState([]);
+  const [categoriesMenu, setCategoriesMenu] = useState(() => buildCategoriesMenu());
   const [authModal, setAuthModal] = useState({ open: false, mode: 'login', pendingAction: null });
   const [toast, setToast] = useState(null);
 
@@ -63,9 +139,7 @@ export function ShopProvider({ children }) {
     shopApi
       .getHome()
       .then((res) => {
-        if (Array.isArray(res.categories)) {
-          setCategoriesMenu(res.categories);
-        }
+        setCategoriesMenu(buildCategoriesMenu(res));
       })
       .catch(() => {});
   }, []);

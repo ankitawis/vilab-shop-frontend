@@ -1,6 +1,6 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:8001';
-const AUTH_BACKEND_URL = import.meta.env.VITE_AUTH_BACKEND_URL || 'http://127.0.0.1:8000';
+export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://127.0.0.1:8001';
+export const AUTH_BACKEND_URL = import.meta.env.VITE_AUTH_BACKEND_URL || 'http://127.0.0.1:8000';
 const AUTH_API_BASE = import.meta.env.VITE_AUTH_API_BASE_URL || `${AUTH_BACKEND_URL}/api/v1/auth`;
 
 export const TOKEN_STORAGE_KEY = 'vilab_shop_token';
